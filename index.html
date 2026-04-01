@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result Calculator</title>
+</head>
+<body>
+
+<h2>Student Result Calculator</h2>
+
+<input type="number" id="s1" placeholder="Subject 1"><br><br>
+<input type="number" id="s2" placeholder="Subject 2"><br><br>
+<input type="number" id="s3" placeholder="Subject 3"><br><br>
+<input type="number" id="s4" placeholder="Subject 4"><br><br>
+<input type="number" id="s5" placeholder="Subject 5"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calculate() {
+  let total = 
+    +s1.value + +s2.value + +s3.value + +s4.value + +s5.value;
+
+  let percent = total / 5;
+  let grade = "";
+
+  if (percent >= 80) grade = "A";
+  else if (percent >= 60) grade = "B";
+  else if (percent >= 40) grade = "C";
+  else grade = "Fail";
+
+  document.getElementById("result").innerText =
+    "Percentage: " + percent + "% | Grade: " + grade;
+}
+</script>
+
+</body>
+</html>
