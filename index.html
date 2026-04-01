@@ -1,26 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Result Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Result Calculator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+button {
+  background: #667eea;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #5a67d8;
+}
+
+#result {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #444;
+}
+</style>
+
 </head>
 <body>
 
-<h2>Student Result Calculator</h2>
+<div class="container">
+  <h2>Result Calculator</h2>
 
-<input type="number" id="s1" placeholder="Subject 1"><br><br>
-<input type="number" id="s2" placeholder="Subject 2"><br><br>
-<input type="number" id="s3" placeholder="Subject 3"><br><br>
-<input type="number" id="s4" placeholder="Subject 4"><br><br>
-<input type="number" id="s5" placeholder="Subject 5"><br><br>
+  <input type="number" id="s1" placeholder="Subject 1">
+  <input type="number" id="s2" placeholder="Subject 2">
+  <input type="number" id="s3" placeholder="Subject 3">
+  <input type="number" id="s4" placeholder="Subject 4">
+  <input type="number" id="s5" placeholder="Subject 5">
 
-<button onclick="calculate()">Calculate</button>
+  <button onclick="calculate()">Calculate Result</button>
 
-<h3 id="result"></h3>
+  <div id="result"></div>
+</div>
 
 <script>
 function calculate() {
   let total = 
-    +s1.value + +s2.value + +s3.value + +s4.value + +s5.value;
+    (+s1.value || 0) +
+    (+s2.value || 0) +
+    (+s3.value || 0) +
+    (+s4.value || 0) +
+    (+s5.value || 0);
 
   let percent = total / 5;
   let grade = "";
@@ -30,8 +96,8 @@ function calculate() {
   else if (percent >= 40) grade = "C";
   else grade = "Fail";
 
-  document.getElementById("result").innerText =
-    "Percentage: " + percent + "% | Grade: " + grade;
+  document.getElementById("result").innerHTML =
+    `Percentage: ${percent.toFixed(2)}% <br> Grade: ${grade}`;
 }
 </script>
 
